@@ -1,0 +1,47 @@
+<footer class="site-footer">
+    <div class="container py-4">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a class="footer-brand" asp-controller="Home" asp-action="Index">Pizza Delivery</a>
+                <p class="footer-copy mt-2 mb-0">
+                    Fresh pizza, simple ordering, and cash on delivery. All prices are in PKR.
+                </p>
+            </div>
+            <div class="col-6 col-md-2">
+                <h6 class="footer-heading">Pages</h6>
+                <ul class="footer-links">
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Menu" asp-action="Index">Menu</a></li>
+                    <li><a asp-controller="Orders" asp-action="Index">My Orders</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6 class="footer-heading">Account</h6>
+                <ul class="footer-links">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <li><a asp-controller="Cart" asp-action="Index">Cart</a></li>
+                        <li><a asp-controller="Checkout" asp-action="Index">Checkout</a></li>
+                    }
+                    else
+                    {
+                        <li><a asp-controller="Account" asp-action="Login">Login</a></li>
+                        <li><a asp-controller="Account" asp-action="Register">Sign Up</a></li>
+                    }
+                    <li><a asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="footer-heading">Delivery</h6>
+                <p class="footer-copy mb-1">Open daily, 11:00 AM – 11:00 PM</p>
+                <p class="footer-copy mb-0">Payment: Cash on Delivery only</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; 2026 Pizza Delivery</span>
+            <span>Prices in PKR</span>
+        </div>
+    </div>
+</footer>

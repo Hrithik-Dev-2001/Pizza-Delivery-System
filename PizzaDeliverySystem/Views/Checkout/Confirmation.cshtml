@@ -1,0 +1,15 @@
+@model Order
+@{
+    ViewData["Title"] = "Order Confirmed";
+}
+
+<div class="container">
+    <div class="simple-box">
+        <h1 class="section-title">Order placed</h1>
+        <p>Order #@Model.Id</p>
+        <p>Total to pay on delivery: <span class="price-tag">@CurrencyHelper.ToPkr(Model.TotalAmount)</span></p>
+        <p>Delivering to @Model.Address.Street, @Model.Address.City</p>
+        <a class="btn btn-danger" asp-controller="Orders" asp-action="Details" asp-route-id="@Model.Id">View order</a>
+        <a class="btn btn-outline-secondary" asp-controller="Menu" asp-action="Index">Order more</a>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+@using PizzaDeliverySystem.Data
+@using PizzaDeliverySystem.Interfaces
+@inject ICartService CartService
+@{
+    var cartCount = CartService.GetItemCount();
+    var controller = Convert.ToString(ViewContext.RouteData.Values["controller"])!;
+    var isAuthenticated = User.Identity != null && User.Identity.IsAuthenticated;
+
+    var cartText = "Cart";
+    if (cartCount > 0)
+    {
+        cartText = "Cart (" + cartCount + ")";
+    }
+}
+@functions {
+    // Highlights the link of the current page.
+    string ActiveWhen(bool current)
+    {
+        if (current)
+        {
+            return "active";
+        }
+
+        return "";
+    }
+}
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+        <div class="container app-navbar-inner">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">Pizza Delivery</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav app-nav-center mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @ActiveWhen(controller == "Home")" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @ActiveWhen(controller == "Menu")" asp-controller="Menu" asp-action="Index">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @ActiveWhen(controller == "Orders")" asp-controller="Orders" asp-action="Index">My Orders</a>
+                    </li>
+                    @if (!User.IsInRole(AppRoles.Admin))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveWhen(controller == "Addresses")" asp-controller="Addresses" asp-action="Index">My Addresses</a>
+                        </li>
+                    }
+                    @if (User.IsInRole(AppRoles.Admin))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @ActiveWhen(controller.StartsWith("Admin"))" href="#" role="button" data-bs-toggle="dropdown">Manage</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="AdminPizzas" asp-action="Index">Pizzas</a></li>
+                                <li><a class="dropdown-item" asp-controller="AdminCategories" asp-action="Index">Categories</a></li>
+                                <li><a class="dropdown-item" asp-controller="AdminToppings" asp-action="Index">Toppings</a></li>
+                                <li><a class="dropdown-item" asp-controller="AdminOrders" asp-action="Index">Orders</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+                <div class="app-nav-actions d-flex align-items-center gap-2">
+                    @if (isAuthenticated)
+                    {
+                        <a class="nav-link cart-link" asp-controller="Cart" asp-action="Index">
+                            @cartText
+                        </a>
+                    }
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,33 @@
+@model IEnumerable<Address>
+@{
+    ViewData["Title"] = "My Addresses";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="section-title mb-0">My Addresses</h1>
+        <a class="btn btn-danger" asp-action="Create">Add new</a>
+    </div>
+
+    <div class="simple-box table-responsive">
+        <table class="table table-bordered table-striped align-middle mb-0">
+            <thead class="table-dark">
+                <tr><th>Street</th><th>City</th><th>Landmark</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Street</td><td>@item.City</td><td>@item.Landmark</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

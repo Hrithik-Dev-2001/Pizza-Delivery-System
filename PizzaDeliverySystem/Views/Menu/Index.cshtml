@@ -1,0 +1,68 @@
+@model MenuIndexViewModel
+@{
+    ViewData["Title"] = "Menu";
+}
+@functions {
+    // The selected category button is red.
+    string ButtonStyle(bool selected)
+    {
+        if (selected)
+        {
+            return "btn-danger";
+        }
+
+        return "btn-outline-secondary";
+    }
+}
+
+<div class="container">
+    <h1 class="section-title">Menu</h1>
+    <p class="text-muted">All prices in PKR.</p>
+
+    <form method="get" class="row g-2 mb-3">
+        <input type="hidden" name="categoryId" value="@Model.SelectedCategoryId" />
+        <div class="col-md-8">
+            <input class="form-control" name="search" value="@Model.Search" placeholder="Search pizzas" />
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-danger w-100" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="mb-3">
+        <a class="btn btn-sm @ButtonStyle(Model.SelectedCategoryId == null)" asp-action="Index">All</a>
+        @foreach (var category in Model.Categories)
+        {
+            <a class="btn btn-sm @ButtonStyle(Model.SelectedCategoryId == category.Id)"
+               asp-action="Index" asp-route-categoryId="@category.Id" asp-route-search="@Model.Search">
+                @category.Name
+            </a>
+        }
+    </div>
+
+    @if (Model.Pizzas.Count == 0)
+    {
+        <div class="alert alert-info">No pizzas found.</div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var pizza in Model.Pizzas)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="pizza-card">
+                        <img src="@pizza.GetImage()" alt="@pizza.Name" />
+                        <div class="p-3">
+                            <h2 class="h6 mb-1">@pizza.Name</h2>
+                            <p class="small text-muted">@pizza.Description</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">@pizza.GetPriceLabel()</span>
+                                <a class="btn btn-sm btn-danger" asp-action="Details" asp-route-id="@pizza.Id">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

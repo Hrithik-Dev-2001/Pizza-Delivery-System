@@ -1,0 +1,101 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container">
+    <h1 class="section-title">Checkout</h1>
+    <p class="text-muted">Payment is cash on delivery only.</p>
+
+    <form asp-action="PlaceOrder" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="simple-box mb-3">
+                    <h2 class="h5">Delivery address</h2>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    @if (Model.SavedAddresses.Count > 0)
+                    {
+                        <div class="mb-3">
+                            @foreach (var address in Model.SavedAddresses)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" asp-for="SelectedAddressId"
+                                           value="@address.Id" id="address-@address.Id" />
+                                    <label class="form-check-label" for="address-@address.Id">
+                                        @address.Street, @address.City
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                        <p class="small text-muted">Or enter a new address below.</p>
+                    }
+
+                    <div class="mb-2">
+                        <label asp-for="NewStreet" class="form-label"></label>
+                        <input asp-for="NewStreet" class="form-control" />
+                        <span asp-validation-for="NewStreet" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-2">
+                        <label asp-for="NewCity" class="form-label"></label>
+                        <input asp-for="NewCity" class="form-control" />
+                        <span asp-validation-for="NewCity" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-2">
+                        <label asp-for="NewState" class="form-label"></label>
+                        <input asp-for="NewState" class="form-control" />
+                        <span asp-validation-for="NewState" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-2">
+                        <label asp-for="NewPostalCode" class="form-label"></label>
+                        <input asp-for="NewPostalCode" class="form-control" />
+                        <span asp-validation-for="NewPostalCode" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-2">
+                        <label asp-for="NewLandmark" class="form-label"></label>
+                        <input asp-for="NewLandmark" class="form-control" />
+                        <span asp-validation-for="NewLandmark" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-2">
+                        <label asp-for="Notes" class="form-label"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="simple-box">
+                    <h2 class="h5">Payment</h2>
+                    <p class="mb-0">Cash on Delivery</p>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="simple-box">
+                    <h2 class="h5">Order summary</h2>
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <div class="d-flex justify-content-between">
+                            <span>@item.Quantity x @item.PizzaName</span>
+                            <span>@CurrencyHelper.ToPkr(item.LineTotal)</span>
+                        </div>
+                    }
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <span>Subtotal</span>
+                        <span>@CurrencyHelper.ToPkr(Model.SubTotal)</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Delivery fee</span>
+                        <span>@CurrencyHelper.ToPkr(Model.DeliveryFee)</span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold mt-2">
+                        <span>Total</span>
+                        <span class="price-tag">@CurrencyHelper.ToPkr(Model.TotalAmount)</span>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 mt-3">Place order</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

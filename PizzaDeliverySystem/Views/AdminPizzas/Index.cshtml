@@ -1,0 +1,54 @@
+@model IEnumerable<Pizza>
+@{
+    ViewData["Title"] = "Manage Pizzas";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="section-title mb-0">Manage Pizzas</h1>
+        <a class="btn btn-danger" asp-action="Create">Add pizza</a>
+    </div>
+
+    <div class="simple-box">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>On menu</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var pizza in Model)
+            {
+                var toggleText = "Show";
+                if (pizza.IsAvailable)
+                {
+                    toggleText = "Hide";
+                }
+                <tr>
+                    <td><img src="@pizza.ImageUrl" alt="" style="width: 60px; height: 45px; object-fit: cover;" /></td>
+                    <td>@pizza.Name</td>
+                    <td class="small text-muted">@pizza.Description</td>
+                    <td>@pizza.Category.Name</td>
+                    <td class="price-tag">@pizza.GetPriceLabel()</td>
+                    <td>@pizza.GetAvailabilityText()</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@pizza.Id">Edit</a>
+                        <form asp-action="ToggleAvailability" asp-route-id="@pizza.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">@toggleText</button>
+                        </form>
+                        <form asp-action="Delete" asp-route-id="@pizza.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this pizza?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

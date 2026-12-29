@@ -1,0 +1,44 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<div class="container">
+    <h1 class="section-title">Order #@Model.Id</h1>
+    <p>@Model.OrderDate.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt") — @Model.Status</p>
+
+    <div class="simple-box mb-3">
+        <h2 class="h5">Items</h2>
+        @foreach (var item in Model.OrderItems)
+        {
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <div>
+                    <div>@item.Quantity x @item.Pizza.Name</div>
+                    @if (item.OrderItemToppings.Count > 0)
+                    {
+                        <div class="small text-muted">@item.ToppingNames</div>
+                    }
+                </div>
+                <div class="price-tag">@CurrencyHelper.ToPkr(item.LineTotal)</div>
+            </div>
+        }
+    </div>
+
+    <div class="simple-box mb-3">
+        <h2 class="h5">Payment</h2>
+        <p class="mb-1">Cash on Delivery</p>
+        <p class="mb-1">Subtotal: @CurrencyHelper.ToPkr(Model.SubTotal)</p>
+        <p class="mb-1">Delivery fee: @CurrencyHelper.ToPkr(Model.DeliveryFee)</p>
+        <p class="mb-0">Total: <span class="price-tag">@CurrencyHelper.ToPkr(Model.TotalAmount)</span></p>
+    </div>
+
+    <div class="simple-box">
+        <h2 class="h5">Delivery address</h2>
+        <p class="mb-1">@Model.Address.Street</p>
+        <p class="mb-0">@Model.Address.City</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <p class="mt-2 mb-0">Notes: @Model.Notes</p>
+        }
+    </div>
+</div>

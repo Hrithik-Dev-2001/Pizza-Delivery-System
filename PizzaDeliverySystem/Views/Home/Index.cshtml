@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Pizza>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container">
+    <div class="simple-box mb-4">
+        <h1 class="section-title">Pizza Delivery</h1>
+        <p class="mb-3">Order pizza online. Prices are in PKR. Pay with cash on delivery.</p>
+        <a class="btn btn-danger" asp-controller="Menu" asp-action="Index">View Menu</a>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">Popular pizzas</h2>
+        <a asp-controller="Menu" asp-action="Index">Full menu</a>
+    </div>
+
+    <div class="row g-3">
+        @foreach (var pizza in Model)
+        {
+            <div class="col-md-6 col-lg-3">
+                <div class="pizza-card">
+                    <img src="@pizza.GetImage()" alt="@pizza.Name" />
+                    <div class="p-3">
+                        <h3 class="h6 mb-1">@pizza.Name</h3>
+                        <p class="small text-muted mb-2">@pizza.Category.Name</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">@pizza.GetPriceLabel()</span>
+                            <a class="btn btn-sm btn-danger" asp-controller="Menu" asp-action="Details" asp-route-id="@pizza.Id">Add</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

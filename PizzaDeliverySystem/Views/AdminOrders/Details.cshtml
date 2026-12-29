@@ -1,0 +1,56 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+
+    var paymentStatus = "";
+    if (Model.Payment != null)
+    {
+        paymentStatus = Model.Payment.Status.ToString();
+    }
+}
+
+<div class="container">
+    <h1 class="section-title">Order #@Model.Id</h1>
+    <p>@Model.OrderDate.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt") — @Model.User.GetDisplayName() @Model.User.PhoneNumber</p>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="mb-3" onsubmit="return confirm('Delete this order permanently?');">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Delete order</button>
+    </form>
+
+    <div class="simple-box mb-3">
+        <h2 class="h5">Status</h2>
+        <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="d-flex gap-2" style="max-width: 360px;">
+            <select name="status" class="form-select">
+                @foreach (var status in Enum.GetValues<OrderStatus>())
+                {
+                    <option value="@status" selected="@(status == Model.Status)">@status</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-danger">Update</button>
+        </form>
+    </div>
+
+    <div class="simple-box mb-3">
+        <h2 class="h5">Items</h2>
+        @foreach (var item in Model.OrderItems)
+        {
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <div>
+                    <div>@item.Quantity x @item.Pizza.Name</div>
+                    <div class="small text-muted">@item.ToppingNames</div>
+                </div>
+                <div class="price-tag">@CurrencyHelper.ToPkr(item.LineTotal)</div>
+            </div>
+        }
+        <p class="mt-2 mb-0">Total: <span class="price-tag">@CurrencyHelper.ToPkr(Model.TotalAmount)</span> (payment @paymentStatus)</p>
+    </div>
+
+    <div class="simple-box">
+        <h2 class="h5">Delivery address</h2>
+        <p class="mb-0">@Model.Address.Street, @Model.Address.City @Model.Address.Landmark</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <p class="mt-2 mb-0">Notes: @Model.Notes</p>
+        }
+    </div>
+</div>

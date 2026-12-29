@@ -1,0 +1,41 @@
+@model PizzaDetailsViewModel
+@{
+    ViewData["Title"] = Model.Pizza.Name;
+}
+
+<div class="container">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <img class="w-100" style="max-height: 320px; object-fit: cover;"
+                 src="@Model.Pizza.GetImage()"
+                 alt="@Model.Pizza.Name" />
+        </div>
+        <div class="col-lg-6">
+            <h1 class="section-title">@Model.Pizza.Name</h1>
+            <p>@Model.Pizza.Description</p>
+            <p class="price-tag fs-4">@Model.Pizza.GetPriceLabel()</p>
+
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="PizzaId" value="@Model.Pizza.Id" />
+
+                <h2 class="h6">Toppings</h2>
+                @foreach (var topping in Model.AvailableToppings)
+                {
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="ToppingIds" value="@topping.Id" id="topping-@topping.Id" />
+                        <label class="form-check-label" for="topping-@topping.Id">
+                            @topping.Name (@topping.GetPriceLabel())
+                        </label>
+                    </div>
+                }
+
+                <div class="mb-3 mt-3" style="max-width: 120px;">
+                    <label class="form-label" for="Quantity">Quantity</label>
+                    <input class="form-control" type="number" id="Quantity" name="Quantity" value="1" min="1" max="20" />
+                </div>
+                <button type="submit" class="btn btn-danger">Add to cart</button>
+            </form>
+        </div>
+    </div>
+</div>

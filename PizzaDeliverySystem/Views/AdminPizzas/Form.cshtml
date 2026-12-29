@@ -1,0 +1,77 @@
+@model PizzaFormViewModel
+@{
+    var formAction = "Edit";
+    var title = "Edit Pizza";
+    string? routeId = Model.Id.ToString();
+    if (Model.Id == 0)
+    {
+        formAction = "Create";
+        title = "Add Pizza";
+        routeId = null;
+    }
+    ViewData["Title"] = title;
+}
+
+<div class="container">
+    <h1 class="section-title">@ViewData["Title"]</h1>
+
+    <div class="simple-box" style="max-width: 600px;">
+        <form asp-action="@formAction" asp-route-id="@routeId" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-2">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+            <div class="mb-2">
+                @{
+                    var hasImage = !string.IsNullOrEmpty(Model.CurrentImageUrl);
+                    var imageHint = "+ Click to add a picture";
+                    if (hasImage)
+                    {
+                        imageHint = "Click to change the picture";
+                    }
+                }
+                <span class="form-label d-block">Pizza image</span>
+                <div class="image-picker">
+                    <input asp-for="Image" type="file" class="visually-hidden" accept=".jpg,.jpeg,.jfif,.png,.apng,.gif,.bmp,.webp,.svg,.tif,.tiff,.ico,.avif,.heic,.heif" />
+                    <label for="Image">
+                        <img id="imagePreview" src="@Model.CurrentImageUrl" alt="Pizza picture" hidden="@(!hasImage)" />
+                        <span id="imageHint">@imageHint</span>
+                    </label>
+                </div>
+                <span asp-validation-for="Image" class="text-danger small"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" type="number" step="0.01" min="1" max="100000" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="CategoryId" class="form-label"></label>
+                <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                    <option value="0">Choose...</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <label asp-for="IsAvailable" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-danger">Save</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/image-preview.js" asp-append-version="true"></script>
+}

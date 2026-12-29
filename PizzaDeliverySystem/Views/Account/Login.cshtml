@@ -1,0 +1,50 @@
+@model PizzaDeliverySystem.ViewModels.Account.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-card">
+    <h1 class="h4 mb-3">Login</h1>
+
+    @if (TempData["Success"] is string message)
+    {
+        <div class="alert alert-success">@message</div>
+    }
+
+    <form asp-action="Login" method="post" id="loginForm" novalidate>
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label required-label"></label>
+            <input asp-for="Email" class="form-control" type="email" placeholder="you@example.com" autocomplete="username" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label required-label"></label>
+            <div class="input-group">
+                <input asp-for="Password" class="form-control" id="passwordInput" placeholder="Password" autocomplete="current-password" />
+                <button type="button" class="btn btn-outline-secondary password-toggle" data-target="passwordInput">Show</button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger small"></span>
+            <div class="mt-1"><a asp-action="ForgotPassword">Forgot password?</a></div>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label asp-for="RememberMe" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-brand w-100">Login</button>
+    </form>
+
+    <p class="mt-3 mb-0">No account? <a asp-action="Register">Sign up</a></p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+}

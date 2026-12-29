@@ -1,0 +1,44 @@
+@model Topping
+@{
+    var formAction = "Edit";
+    var title = "Edit topping";
+    string? routeId = Model.Id.ToString();
+    if (Model.Id == 0)
+    {
+        formAction = "Create";
+        title = "Add topping";
+        routeId = null;
+    }
+    ViewData["Title"] = title;
+}
+
+<div class="container">
+    <h1 class="section-title">@ViewData["Title"]</h1>
+
+    <div class="simple-box" style="max-width: 600px;">
+        <form asp-action="@formAction" asp-route-id="@routeId" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-2">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="ExtraPrice" class="form-label"></label>
+                <input asp-for="ExtraPrice" class="form-control" type="number" step="0.01" min="0" max="10000" />
+                <span asp-validation-for="ExtraPrice" class="text-danger small"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <label asp-for="IsAvailable" class="form-check-label">Available</label>
+            </div>
+            <button type="submit" class="btn btn-danger">Save</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

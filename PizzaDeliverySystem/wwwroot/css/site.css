@@ -1,0 +1,226 @@
+:root {
+  --brand: #b42318;
+  --text: #222;
+  --muted: #666;
+  --line: #ddd;
+  --bg: #f5f5f5;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  padding: 1.5rem 0 2rem;
+}
+
+.app-navbar {
+  background: #222;
+}
+
+.app-navbar .navbar-brand,
+.app-navbar .nav-link,
+.cart-link {
+  color: #fff !important;
+}
+
+.app-navbar .nav-link.active {
+  text-decoration: underline;
+}
+
+.btn-auth-login {
+  color: #fff;
+  border: 1px solid #fff;
+  background: transparent;
+}
+
+.btn-auth-signup {
+  color: #222;
+  background: #f0c14b;
+  border: 1px solid #f0c14b;
+}
+
+.btn-brand,
+.btn-danger {
+  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-brand:hover,
+.btn-danger:hover {
+  color: #fff;
+  background: #8f1c13;
+  border-color: #8f1c13;
+}
+
+a {
+  color: var(--brand);
+}
+
+.price-tag {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pizza-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  height: 100%;
+}
+
+.pizza-card img {
+  height: 160px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.simple-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 1rem;
+}
+
+.required-label::after {
+  content: " *";
+  color: var(--brand);
+}
+
+.field-validation-error,
+.validation-summary-errors {
+  color: var(--brand);
+}
+
+.validation-summary-valid {
+  display: none;
+}
+
+.site-footer {
+  background: #222;
+  color: #ddd;
+  margin-top: auto;
+}
+
+.footer-brand {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-brand:hover {
+  color: #f0c14b;
+}
+
+.footer-heading {
+  color: #fff;
+  font-size: 0.95rem;
+  margin-bottom: 0.7rem;
+}
+
+.footer-copy {
+  color: #bbb;
+  font-size: 0.92rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li + li {
+  margin-top: 0.35rem;
+}
+
+.footer-links a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #f0c14b;
+}
+
+.footer-bottom {
+  border-top: 1px solid #3a3a3a;
+  padding: 0.8rem 0;
+  color: #aaa;
+  font-size: 0.88rem;
+}
+
+.auth-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+}
+
+.password-toggle {
+  min-width: 46px;
+}
+
+@media (min-width: 992px) {
+  .app-navbar-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .app-navbar .navbar-brand {
+    justify-self: start;
+  }
+
+  .app-navbar .navbar-collapse {
+    display: contents !important;
+  }
+
+  .app-nav-center {
+    justify-self: center;
+  }
+
+  .app-nav-actions {
+    justify-self: end;
+  }
+}
+
+/* Clickable picture box on the pizza form */
+.image-picker label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 160px;
+    padding: 1rem;
+    border: 2px dashed #b02318;
+    border-radius: .5rem;
+    color: #b02318;
+    cursor: pointer;
+}
+
+.image-picker label:hover,
+.image-picker:focus-within label {
+    background: #fbeceb;
+}
+
+.image-picker img {
+    max-height: 160px;
+    max-width: 100%;
+}

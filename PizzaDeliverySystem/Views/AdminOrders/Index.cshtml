@@ -1,0 +1,45 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container">
+    <h1 class="section-title">Manage Orders</h1>
+
+    @if (Model.Count == 0)
+    {
+        <div class="simple-box">No orders yet.</div>
+    }
+    else
+    {
+        <div class="simple-box table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>#@order.Id</td>
+                        <td>@order.OrderDate.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                        <td>@order.User.GetDisplayName()</td>
+                        <td>@order.ItemSummary</td>
+                        <td class="price-tag">@CurrencyHelper.ToPkr(order.TotalAmount)</td>
+                        <td>@order.Status</td>
+                        <td class="text-end"><a asp-action="Details" asp-route-id="@order.Id">Open</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
