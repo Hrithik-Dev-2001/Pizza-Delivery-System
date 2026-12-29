@@ -24,7 +24,17 @@ AppSetup.AddOurClasses(builder.Services);
 
 var app = builder.Build();
 
-AppSetup.PrepareDatabase(app);
+try
+{
+    AppSetup.PrepareDatabase(app);
+}
+catch (Exception error)
+{
+    app.Logger.LogError(error, "Database setup failed.");
+    app.Run(new StartupError(error).Show);
+    app.Run();
+    return;
+}
 
 if (!app.Environment.IsDevelopment())
 {
